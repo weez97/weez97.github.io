@@ -159,15 +159,19 @@ body {
   opacity: 0;
   transform: translateY(-8px);
   pointer-events: none;
+  /* keeps the closed menu out of the tab order */
+  visibility: hidden;
 
   background-color: rgba(24, 12, 41, 0.89);
 
   transition:
     opacity 180ms ease,
-    transform 180ms ease;
+    transform 180ms ease,
+    visibility 180ms;
 }
 
 .menu.is-open .menu__mobile {
+  visibility: visible;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -588,12 +592,6 @@ footer {
   backdrop-filter: blur(10px);
   font-size: 0.75rem;
 }
-
-@media (max-width: 640px) {
-  footer {
-    font-size: 0.5rem;
-  }
-}
 /* #endregion  */
 
 /* #region PORTFOLIO PAGE */
@@ -784,8 +782,6 @@ footer {
 }
 
 .portfolio__element--ndaTag {
-  position: relative;
-  cursor: help;
   background: linear-gradient(
     180deg,
     rgba(227, 23, 23, 0.607),
@@ -794,41 +790,17 @@ footer {
   border-color: rgba(255, 120, 150, 0.35);
 }
 
-.portfolio__element--ndaTag::after {
-  content: attr(data-tooltip);
-
-  position: absolute;
-  bottom: 125%;
-  right: 0;
-
-  width: 220px;
-  padding: 0.6rem 0.8rem;
-
-  font-size: 0.8rem;
+.portfolio__element--ndaNote {
+  margin: auto 1rem 0;
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 0.875rem;
   line-height: 1.3;
-
-  color: white;
-  background: rgba(20, 20, 30, 0.9);
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-
-  backdrop-filter: blur(10px);
-
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+  text-align: right;
+  color: rgb(198, 198, 198);
 }
 
-.portfolio__element--ndaTag:hover::after {
-  opacity: 1;
-  transform: translateY(0);
+.portfolio__element--ndaNote + .portfolio__element--tagLine {
+  margin-top: 0.5rem;
 }
 /* #endregion */
 
@@ -1169,12 +1141,6 @@ footer {
   z-index: 9999;
 }
 
-.lang-label {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-}
-
 .lang-switch {
   position: relative;
   width: 44px;
@@ -1246,5 +1212,24 @@ footer {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
     0 8px 18px rgba(0, 0, 0, 0.28);
+}
+/* #endregion */
+
+/* #region REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  /* near-zero rather than none: elements rely on their animation end state to be visible */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 /* #endregion */

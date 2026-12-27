@@ -93,8 +93,13 @@ async function loadPortfolio() {
             const nda = document.createElement("div");
             nda.className = "portfolio__element--ndaTag";
             nda.textContent = "NDA";
-            nda.setAttribute("data-i18n-tooltip", "nda_tooltip");
             tagLine.appendChild(nda);
+
+            // Visible text rather than a tooltip, so touch and keyboard users get it too.
+            const note = document.createElement("p");
+            note.className = "portfolio__element--ndaNote";
+            note.setAttribute("data-i18n", "nda_note");
+            tagLine.before(note);
         }
 
         container.appendChild(fragment);

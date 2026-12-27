@@ -21,12 +21,6 @@ function updateLangToggleUI(lang) {
     switchEl.classList.toggle("active", chosen === "SPA");
     switchEl.setAttribute("aria-checked", String(chosen === "SPA"));
   }
-
-  document.querySelectorAll("[data-lang]").forEach(el => {
-    const elLang = (el.dataset.lang || "").toUpperCase();
-    el.classList.toggle("active", elLang === chosen);
-    el.setAttribute("aria-current", elLang === chosen ? "true" : "false");
-  });
 }
 
 async function loadLanguage(lang) {
@@ -54,21 +48,12 @@ async function loadLanguage(lang) {
     if (texts[key] != null) el.innerHTML = texts[key];
   });
 
-  document.querySelectorAll("[data-i18n-tooltip]").forEach(el => {
-    const key = el.getAttribute("data-i18n-tooltip");
-    if (texts[key] != null) el.setAttribute("data-tooltip", texts[key]);
-  });
+  document.documentElement.lang = chosen === "SPA" ? "es" : "en";
 
   updateLangToggleUI(chosen);
 }
 
 function initLangToggleHooks() {
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-lang]");
-    if (!el) return;
-    loadLanguage(el.dataset.lang);
-  });
-
   const switchEl = document.getElementById("langSwitch");
   if (switchEl) {
     switchEl.setAttribute("role", "switch");

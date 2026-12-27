@@ -22,7 +22,6 @@
     <link rel="canonical" href="https://lpinedak.com/portfolio.html" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" href="/favicon.ico" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Luis Pineda Knox Portfolio" />
@@ -100,12 +99,18 @@
         </nav>
 
         <!-- mobile menu -->
-        <button class="menu__hamburger" aria-label="Open menu">
+        <button
+          type="button"
+          class="menu__hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
           <img src="./images/icons/menu_icon.svg" alt="" />
         </button>
       </div>
       <!-- mobile menu drawer -->
-      <div class="menu__mobile">
+      <div class="menu__mobile" id="mobileMenu">
         <a class="menu__mobileLink" data-link="home" data-i18n="home">Home</a>
         <a class="menu__mobileLink" data-link="about" data-i18n="about"
           >About me</a
@@ -161,7 +166,7 @@
       </footer>
     </section>
     <div class="lang-toggle">
-      <div class="lang-switch" id="langSwitch">
+      <div class="lang-switch" id="langSwitch" aria-label="Español" lang="es">
         <div class="lang-knob"></div>
       </div>
     </div>
@@ -170,6 +175,5 @@
     <script src="./js/links.js"></script>
     <script src="./js/i18n.js"></script>
     <script src="./js/portfolio-grid.js"></script>
-    <script src="./js/lang-toggle.js"></script>
   </body>
 </html>
