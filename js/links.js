@@ -1,5 +1,5 @@
 const LINKS = {
-  resume: "https://drive.google.com/drive/folders/1IqcUeBTdjL8mumhEZDF_Y3x7gi8C3LeX",
+  resume: "https://drive.google.com/file/d/1N863TNae1NaxL2g8Z9nLJVodGqNj6OyM/view?usp=drive_link",
   portfolio: "/portfolio.html",
   home: "/",
   about: "/#about",
