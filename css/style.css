@@ -280,7 +280,7 @@ body {
 }
 
 .hero__title {
-  animation: titleReveal 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) forwards;
+  animation: titleReveal 0.6s cubic-bezier(0.39, 0.575, 0.565, 1) forwards;
 
   margin: 0;
   line-height: 0.9;
@@ -315,9 +315,9 @@ body {
   -webkit-text-stroke: 0;
 
   clip-path: inset(100% 100% 0 0);
-  animation: heroCharFill 0.55s linear forwards;
+  animation: heroCharFill 0.3s linear forwards;
 
-  animation-delay: calc(0.5s + (var(--i) * 0.09s));
+  animation-delay: calc(0.15s + (var(--i) * 0.03s));
 }
 
 @keyframes titleReveal {
@@ -351,8 +351,8 @@ body {
 .hero__subtitle {
   /* starting state */
   opacity: 0;
-  animation: neonStartup 1.2s steps(1, end) forwards;
-  animation-delay: 1.75s;
+  animation: neonStartup 0.6s steps(1, end) forwards;
+  animation-delay: 0.3s;
 
   font-family: "Atkinson Hyperlegible", sans-serif;
   text-align: center;
@@ -399,8 +399,8 @@ body {
   z-index: 5;
 
   opacity: 0;
-  animation: ctaFadeIn 1.2s ease-out forwards;
-  animation-delay: 2.25s;
+  animation: ctaFadeIn 0.5s ease-out forwards;
+  animation-delay: 0.4s;
 
   font-family: "Atkinson Hyperlegible", sans-serif;
   text-decoration: none;
@@ -489,7 +489,7 @@ body {
 }
 
 .about__content.is_visible {
-  animation: aboutContentReveal 1.2s ease-out forwards;
+  animation: aboutContentReveal 0.6s ease-out forwards;
 }
 
 @keyframes aboutContentReveal {
@@ -654,9 +654,9 @@ footer {
     box-shadow 0.25s ease;
   will-change: transform;
 
-  opacity: 0;
-  animation: elementReveal 1s ease forwards;
-  animation-delay: calc(var(--i) * 0.2s);
+  /* backwards, not forwards: a held end state would override the hover transform */
+  animation: elementReveal 0.5s ease backwards;
+  animation-delay: calc(var(--i) * 0.06s);
 }
 
 @keyframes elementReveal {
@@ -682,6 +682,8 @@ footer {
 .portfolio__element--picture {
   border-radius: 12px;
   width: 95%;
+  aspect-ratio: 540 / 304;
+  object-fit: cover;
   align-self: center;
   margin-top: 0.65em;
 }
@@ -849,8 +851,8 @@ footer {
 .contact__group:first-child {
   width: 50%;
   opacity: 0;
-  animation: aboutContentReveal 1.2s ease-out forwards;
-  animation-delay: 0.45s;
+  animation: aboutContentReveal 0.6s ease-out forwards;
+  animation-delay: 0.1s;
 }
 
 .contact__group:last-child {
@@ -885,7 +887,7 @@ footer {
   border-radius: 10px;
 
   animation: unlockHover 0s forwards;
-  animation-delay: calc(0.2s * var(--i) + 2.4s); 
+  animation-delay: calc(0.08s * var(--i) + 0.35s);
 }
 
 @keyframes paintFill {
@@ -902,8 +904,8 @@ footer {
   background: var(--btn-bg);
   transform: scaleX(0);
   transform-origin: left;
-  animation: paintFill 0.95s cubic-bezier(0.45, 0, 0.55, 1) forwards;
-  animation-delay: calc(0.2s * var(--i) + 1.5s);
+  animation: paintFill 0.3s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  animation-delay: calc(0.08s * var(--i) + 0.05s);
 
   z-index: 0;
 }
@@ -917,8 +919,8 @@ footer {
   transform-origin: right;
   z-index: 2;
 
-  animation: textWipeCombined 1.5s ease-in-out forwards;
-  animation-delay: calc(0.2s * var(--i) + 2.91s);
+  animation: textWipeCombined 0.45s ease-in-out forwards;
+  animation-delay: calc(0.08s * var(--i) + 0.35s);
 }
 
 .contact__button:hover {
@@ -957,8 +959,8 @@ footer {
   position: relative;
   z-index: 1;
   color: transparent;
-  animation: textColorReveal 1.5s linear forwards;
-  animation-delay: calc(0.2s * var(--i) + 2.91s);
+  animation: textColorReveal 0.45s linear forwards;
+  animation-delay: calc(0.08s * var(--i) + 0.35s);
 }
 
 @keyframes textColorReveal {
@@ -1125,7 +1127,7 @@ footer {
   position: relative;
   padding-top: 4em;
 
-  animation: aboutContentReveal 1.2s ease-out forwards;
+  animation: aboutContentReveal 0.6s ease-out forwards;
 }
 
 .page__title {
@@ -1143,8 +1145,8 @@ footer {
   text-align: center;
   opacity: 0;
 
-  animation: aboutContentReveal 1.2s ease-out forwards;
-  animation-delay: 0.75s;
+  animation: aboutContentReveal 0.6s ease-out forwards;
+  animation-delay: 0.15s;
 }
 
 .lang-toggle {

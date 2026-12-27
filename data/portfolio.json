@@ -21,7 +21,8 @@
             "type": 0
         },
         {
-            "image": "./images/pictures/valentine.gif",
+            "image": "./images/pictures/valentine.webp",
+            "video": "./images/pictures/valentine.mp4",
             "ref": "https://github.com/weez97/BeMyValentine",
             "company": "",
             "year": "2025",
@@ -62,7 +63,8 @@
             "type": 0
         },
         {
-            "image": "./images/pictures/cafepanic.gif",
+            "image": "./images/pictures/cafepanic.webp",
+            "video": "./images/pictures/cafepanic.mp4",
             "ref": "https://play.google.com/store/apps/details?id=com.Boomware.CafePanic",
             "company": "Boomware Studios",
             "year": "2021",
@@ -84,7 +86,8 @@
             "type": 0
         },
         {
-            "image": "./images/pictures/hopper-prot.gif",
+            "image": "./images/pictures/hopper-prot.webp",
+            "video": "./images/pictures/hopper-prot.mp4",
             "ref": "https://weez97.itch.io/planet-hopper-prototype",
             "company": "",
             "year": "2020",
@@ -104,7 +107,8 @@
             "type": 1
         },
         {
-            "image": "./images/pictures/multiplicatus.gif",
+            "image": "./images/pictures/multiplicatus.webp",
+            "video": "./images/pictures/multiplicatus.mp4",
             "ref": "https://www.legendsoflearning.com/",
             "company": "Amazing Games Studio",
             "year": "2019",
@@ -123,7 +127,8 @@
             "type": 0
         },
         {
-            "image": "./images/pictures/acorns.gif",
+            "image": "./images/pictures/acorns.webp",
+            "video": "./images/pictures/acorns.mp4",
             "ref": "https://www.legendsoflearning.com/",
             "company": "Amazing Games Studio",
             "year": "2019",
