@@ -16,11 +16,10 @@ function saveLanguage(lang) {
 function updateLangToggleUI(lang) {
   const chosen = (lang || DEFAULT_LANG).toUpperCase();
 
-  const switchEl = document.getElementById("langSwitch");
-  if (switchEl) {
+  document.querySelectorAll(".lang-switch").forEach(switchEl => {
     switchEl.classList.toggle("active", chosen === "SPA");
     switchEl.setAttribute("aria-checked", String(chosen === "SPA"));
-  }
+  });
 }
 
 async function loadLanguage(lang) {
@@ -54,8 +53,8 @@ async function loadLanguage(lang) {
 }
 
 function initLangToggleHooks() {
-  const switchEl = document.getElementById("langSwitch");
-  if (switchEl) {
+  // One floats on larger screens, the other sits in the phone menu.
+  document.querySelectorAll(".lang-switch").forEach(switchEl => {
     switchEl.setAttribute("role", "switch");
     switchEl.tabIndex = 0;
 
@@ -72,7 +71,7 @@ function initLangToggleHooks() {
         toggle();
       }
     });
-  }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

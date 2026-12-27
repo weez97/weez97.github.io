@@ -1,6 +1,29 @@
 {
     "projects": [
         {
+            "image": "./images/pictures/astro-hop.webp",
+            "video": "./images/pictures/astro-hop.mp4",
+            "ref": "",
+            "company": "",
+            "year": "2026",
+            "location": "US",
+            "description": "astrohop_description",
+            "title": "astrohop_title",
+            "tags": {
+                "os": [
+                    "Android",
+                    "iOS"
+                ],
+                "tech": [
+                    "Unity",
+                    "C#"
+                ],
+                "nda": false,
+                "ai": true
+            },
+            "type": 1
+        },
+        {
             "image": "./images/pictures/gdp.webp",
             "ref": "https://www.gdpstudios.org/",
             "company": "GDP Studios",

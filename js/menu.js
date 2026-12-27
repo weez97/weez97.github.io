@@ -11,7 +11,11 @@ btn.addEventListener("click", (e) => {
   setMenuOpen(!menu.classList.contains("is-open"));
 });
 
-document.addEventListener("click", () => setMenuOpen(false));
+document.addEventListener("click", (e) => {
+  // Stay open while switching language, so the change is visible.
+  if (e.target.closest(".menu__mobileLang")) return;
+  setMenuOpen(false);
+});
 
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || !menu.classList.contains("is-open")) return;

@@ -49,15 +49,19 @@ body {
 .menu__nav {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(4px, 1.5vw, 14px);
   flex-wrap: nowrap;
+  margin-left: auto;
+
+  /* shrink the labels on narrow screens instead of wrapping them */
+  font-size: clamp(1rem, 2.8vw, 1.25rem);
+  white-space: nowrap;
 }
 
 .menu__link {
   font-family: "Atkinson Hyperlegible", sans-serif;
   text-decoration: none;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 1.25rem;
   padding: 8px 10px;
   border-radius: 10px;
   transition:
@@ -91,7 +95,6 @@ body {
   text-decoration: none;
   color: rgba(0, 0, 0, 0.9);
   background: rgba(255, 255, 255, 0.9);
-  font-size: 1.25rem;
   padding: 8px 12px;
   border-radius: 12px;
   transition:
@@ -189,6 +192,17 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
+}
+
+.menu__mobileLang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 12px;
+
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  color: white;
 }
 
 .menu__mobileCta {
@@ -608,6 +622,7 @@ footer {
 }
 
 .portfolio__element {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -780,7 +795,7 @@ footer {
   border-color: rgba(255, 120, 150, 0.35);
 }
 
-.portfolio__element--ndaNote {
+.portfolio__element--note {
   margin: auto 1rem 0;
   font-family: "Atkinson Hyperlegible", sans-serif;
   font-size: 0.875rem;
@@ -789,8 +804,52 @@ footer {
   color: rgb(198, 198, 198);
 }
 
-.portfolio__element--ndaNote + .portfolio__element--tagLine {
+.portfolio__element--note + .portfolio__element--note {
+  margin-top: 0.25rem;
+}
+
+.portfolio__element--note + .portfolio__element--tagLine {
   margin-top: 0.5rem;
+}
+
+.portfolio__element--aiBadge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 13px 0 9px;
+  border-radius: 18px;
+
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(120deg, #3b5bdb, #a02fb5);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.portfolio__element--aiBadge img {
+  width: 18px;
+  height: 18px;
+}
+
+/* small screens: sparkles only, the note on the card still spells it out */
+@media (max-width: 640px) {
+  .portfolio__element--aiBadge {
+    width: 36px;
+    padding: 0;
+  }
+
+  .portfolio__element--aiBadge span {
+    display: none;
+  }
 }
 /* #endregion */
 
@@ -1139,6 +1198,13 @@ footer {
 
   border: 1px solid rgba(255, 255, 255, 0.15);
   z-index: 9999;
+}
+
+/* phones use the switch inside the menu instead */
+@media (max-width: 640px) {
+  .lang-toggle {
+    display: none;
+  }
 }
 
 .lang-switch {

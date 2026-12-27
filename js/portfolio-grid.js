@@ -31,6 +31,31 @@ function createProjectVideo(project) {
     return video;
 }
 
+// Visible text rather than a tooltip, so touch and keyboard users get it too.
+function addNote(tagLine, textKey) {
+    const note = document.createElement("p");
+    note.className = "portfolio__element--note";
+    note.setAttribute("data-i18n", textKey);
+    tagLine.before(note);
+}
+
+// Hidden from screen readers: the ai_note line on the card already says this in full.
+function createAiBadge() {
+    const badge = document.createElement("div");
+    badge.className = "portfolio__element--aiBadge";
+    badge.setAttribute("aria-hidden", "true");
+
+    const icon = document.createElement("img");
+    icon.src = "./images/icons/ai-sparkles.svg";
+    icon.alt = "";
+
+    const label = document.createElement("span");
+    label.setAttribute("data-i18n", "ai_badge");
+
+    badge.append(icon, label);
+    return badge;
+}
+
 async function loadPortfolio() {
     const res = await fetch("./data/portfolio.json");
     const data = await res.json();
@@ -94,12 +119,12 @@ async function loadPortfolio() {
             nda.className = "portfolio__element--ndaTag";
             nda.textContent = "NDA";
             tagLine.appendChild(nda);
+            addNote(tagLine, "nda_note");
+        }
 
-            // Visible text rather than a tooltip, so touch and keyboard users get it too.
-            const note = document.createElement("p");
-            note.className = "portfolio__element--ndaNote";
-            note.setAttribute("data-i18n", "nda_note");
-            tagLine.before(note);
+        if (project.tags?.ai) {
+            card.appendChild(createAiBadge());
+            addNote(tagLine, "ai_note");
         }
 
         container.appendChild(fragment);
