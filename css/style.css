@@ -603,7 +603,8 @@ footer {
 .portfolio__content {
   position: relative;
   z-index: 1;
-  width: min(85vw, 1200px);
+  /* 1263px = three 405px cards plus two 24px gaps */
+  width: min(90vw, 1263px);
   height: auto;
   flex: 1;
   display: flex;
@@ -611,13 +612,13 @@ footer {
 }
 
 .portfolio__grid {
-  width: min(85vw, 1200px);
+  width: 100%;
   margin-top: 1em;
 
   display: grid;
   gap: 24px;
 
-  grid-template-columns: repeat(auto-fit, minmax(320px, 380px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 405px));
   justify-content: center;
 }
 
@@ -626,10 +627,11 @@ footer {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 380px;
+  max-width: 405px;
 
-  height: 550px;
-  min-height: 0;
+  /* a minimum, not a fixed height: long text grows the card instead of overlapping */
+  min-height: 632px;
+  box-sizing: border-box;
   text-decoration: none;
   justify-content: center;
 
@@ -697,12 +699,22 @@ footer {
   text-transform: uppercase;
   text-align: center;
   font-size: 1.75em;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  margin: 0.5rem 0.75rem;
   text-shadow:
     0 2px 10px rgba(0, 0, 0, 0.65),
     0 0 18px rgba(255, 255, 255, 0.12);
   letter-spacing: 0.05em;
+}
+
+/* cards sit side by side: reserve two title lines so the year lines match up */
+@media (min-width: 927px) {
+  .portfolio__element--title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.4em;
+  }
 }
 
 .portfolio__element--location,
@@ -719,14 +731,10 @@ footer {
 }
 
 .portfolio__element--text {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 7;
-  line-clamp: 7;
+  flex: 1 0 auto;
   font-size: 1.1em;
   margin-top: 0.5em;
+  margin-bottom: 0.75rem;
   text-shadow:
     0 2px 10px rgba(0, 0, 0, 0.65),
     0 0 18px rgba(255, 255, 255, 0.12);
