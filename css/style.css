@@ -605,7 +605,8 @@ footer {
   z-index: 1;
   /* 1263px = three 405px cards plus two 24px gaps */
   width: min(90vw, 1263px);
-  height: auto;
+  /* a full screen on its own, so the footer stays out of view while cards load */
+  min-height: 100dvh;
   flex: 1;
   display: flex;
   flex-direction: column;
