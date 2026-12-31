@@ -829,14 +829,14 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 3px;
   box-sizing: border-box;
-  height: 36px;
-  padding: 0 13px 0 9px;
-  border-radius: 18px;
+  height: 24px;
+  padding: 0 6px 0 4px;
+  border-radius: 12px;
 
   font-family: "Atkinson Hyperlegible", sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: white;
   background: linear-gradient(120deg, #3b5bdb, #a02fb5);
@@ -845,14 +845,14 @@ footer {
 }
 
 .portfolio__element--aiBadge img {
-  width: 18px;
-  height: 18px;
+  width: 13px;
+  height: 13px;
 }
 
 /* small screens: sparkles only, the note on the card still spells it out */
 @media (max-width: 640px) {
   .portfolio__element--aiBadge {
-    width: 36px;
+    width: 24px;
     padding: 0;
   }
 
